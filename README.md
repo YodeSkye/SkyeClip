@@ -130,8 +130,14 @@ SkyeClip focuses on:
 ---
 
 ## 📦 Installation
-Download the latest release from the **Releases** page and run the installer.  
-No additional dependencies required.
+Download the latest release from the **Releases** page and run the installer.
+The .NET Desktop Runtime is required for SkyeClip to run. If you don’t have it installed, you will be prompted to download it when first run.
+
+Installer (Recommended): Download SkyeClipSetup.exe from the Releases page.
+https://github.com/YodeSkye/SkyeClip/releases/latest/download/SkyeClipSetup.exe
+
+Portable: Download SkyeClipPortable.zip, extract, and run SkyeClip.exe (requires the .NET Desktop Runtime).
+https://github.com/YodeSkye/SkyeClip/releases/latest/download/SkyeClipPortable.zip
 
 ---
 
