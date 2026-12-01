@@ -176,6 +176,7 @@ Public Class Settings
     End Sub
     Private Sub LVProfiles_AfterEdit(item As ListViewItem, subItemIndex As Integer, newValue As String) Handles LVProfiles.AfterEdit
         SaveProfiles()
+        App.Tray.RefreshMenu()
     End Sub
     Private Sub LVProfiles_MouseDown(sender As Object, e As MouseEventArgs) Handles LVProfiles.MouseDown
         If e.Clicks = 1 Then ProfileItemMove = LVProfiles.GetItemAt(e.X, e.Y)
