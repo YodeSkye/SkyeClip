@@ -141,7 +141,7 @@ https://github.com/YodeSkye/SkyeClip/releases/latest/download/SkyeClipPortable.z
 
 ---
 
-## Install via Scoop
+## 📦 Install via Scoop
 
 Add the bucket and install SkyeClip (recommended for easy `scoop update skyeclip` updates):
 
