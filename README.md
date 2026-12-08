@@ -141,6 +141,22 @@ https://github.com/YodeSkye/SkyeClip/releases/latest/download/SkyeClipPortable.z
 
 ---
 
+## Install via Scoop
+
+Add the bucket and install SkyeClip (recommended for easy `scoop update skyeclip` updates):
+
+```powershell
+scoop bucket add yodesky [https://github.com/YodeSkye/scoop-bucket](https://github.com/YodeSkye/scoop-bucket)
+scoop install skyeclip
+```
+
+Or install directly without adding the bucket:
+
+```powershell
+scoop install [https://raw.githubusercontent.com/YodeSkye/scoop-bucket/main/bucket/skyeclip.json](https://raw.githubusercontent.com/YodeSkye/scoop-bucket/main/bucket/skyeclip.json)
+```
+---
+
 ## 📝 What’s New (v1.4)
 
 ### New Features
