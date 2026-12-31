@@ -735,6 +735,7 @@ Friend Module App
             If active AndAlso Not wasActive Then
                 ctx.Profile.CurrentProfileID = ProfileID
                 App.Settings.CurrentProfileID = ProfileID
+                App.Tray.BuildSendToProfileMenu()
             End If
 
             wasActive = active
@@ -2351,6 +2352,7 @@ Friend Module App
                                      Case ActiveAppRule.Actions.SwitchProfile
                                          ctx.Profile.CurrentProfileID = ar.EnterProfileID
                                          App.Settings.CurrentProfileID = ar.EnterProfileID
+                                         App.Tray.BuildSendToProfileMenu()
                                      Case ActiveAppRule.Actions.BlockCapture
                                          ctx.BlockCapture = True
                                  End Select
@@ -2361,6 +2363,7 @@ Friend Module App
                                     Case ActiveAppRule.Actions.SwitchProfile
                                         ctx.Profile.CurrentProfileID = ar.ExitProfileID
                                         App.Settings.CurrentProfileID = ar.ExitProfileID
+                                        App.Tray.BuildSendToProfileMenu()
                                     Case ActiveAppRule.Actions.BlockCapture
                                         ctx.BlockCapture = False
                                 End Select
@@ -2372,6 +2375,7 @@ Friend Module App
                 tr.ApplyProfile = Sub(profileId As Integer)
                                       Context.Profile.CurrentProfileID = profileId
                                       App.Settings.CurrentProfileID = profileId
+                                      App.Tray.BuildSendToProfileMenu()
                                   End Sub
 
         End Select
