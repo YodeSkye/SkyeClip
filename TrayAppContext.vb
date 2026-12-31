@@ -41,6 +41,7 @@ Friend Class TrayAppContext
         }}
     Friend repo As ClipRepository
     Private ReadOnly ClipCM As New ContextMenuStrip()
+    Private ClipCMSendToProfile As New ContextMenuStrip()
     Private ClipCMCurrentClipId As Integer
     Private ReadOnly uiInvoker As New Control ' for cross-thread invokes
     Friend Event ProfileChanged As EventHandler
@@ -107,6 +108,8 @@ Friend Class TrayAppContext
         ' Clip Context Menu
         ClipCM.Renderer = New SkyeMenuRenderer()
         ClipCM.Font = App.MenuFont
+        ClipCMSendToProfile.Renderer = New SkyeMenuRenderer
+        ClipCMSendToProfile.Font = App.MenuFont
         Dim cmi As ToolStripMenuItem
         cmi = New ToolStripMenuItem("Preview", My.Resources.IconApp.ToBitmap, AddressOf OnClipCMPreviewClick) With {.Name = "Preview"}
         ClipCM.Items.Add(cmi)
@@ -116,6 +119,11 @@ Friend Class TrayAppContext
         cmi = New ToolStripMenuItem("Favorite", My.Resources.ImageFavorites16, AddressOf OnClipCMFavorite) With {.Name = "Favorite"}
         ClipCM.Items.Add(cmi)
         ClipCM.Items.Add("View Clip", My.Resources.imageClipViewer16, AddressOf OnClipCMViewClip)
+        BuildSendToProfileMenu()
+        Dim tsi As New ToolStripMenuItem("Send To Profile", My.Resources.ImageProfiles16) With {
+            .DropDown = ClipCMSendToProfile
+        }
+        ClipCM.Items.Add(tsi)
         ClipCM.Items.Add("Send To Scratch Pad", My.Resources.imageScratchPad16, AddressOf OnCLipCMScratchPad)
         ClipCM.Items.Add("Save To File", My.Resources.ImageSave16, AddressOf OnCLipCMSaveAs)
         cmi = New ToolStripMenuItem("Open Source App", Nothing, AddressOf OnCLipCMOpenSourceApp) With {.Name = "OpenSourceApp"}
@@ -345,6 +353,7 @@ Friend Class TrayAppContext
                     App.Settings.CurrentProfileID = newprofileID
                     If App.FrmScratchPad Is Nothing Then App.LoadScratchPadText()
                     RaiseEvent ProfileChanged(Me, EventArgs.Empty)
+                    BuildSendToProfileMenu()
                 End If
             Case MouseButtons.Right
         End Select
@@ -388,6 +397,14 @@ Friend Class TrayAppContext
     Private Sub OnClipCMViewClip(sender As Object, e As EventArgs)
         App.HideClipViewer()
         App.ShowClipViewer(ClipCMCurrentClipId, ClipCM.Bounds, DirectCast(ClipCM.Items(2), ToolStripMenuItem), True)
+    End Sub
+    Private Sub OnCLipCMSendToProfile(sender As Object, e As EventArgs)
+        Dim item = DirectCast(sender, ToolStripMenuItem)
+        Dim profileID = CInt(item.Tag)
+        'Debug.Print("Send Clip " & ClipCMCurrentClipId.ToString() & " to Profile ID " & profileID.ToString())
+        repo.MoveClipToProfile(ClipCMCurrentClipId, profileID)
+        RefreshMenu()
+        ShowToast("Clip sent to " & App.Settings.GetProfileName(profileID) & ".")
     End Sub
     Private Sub OnCLipCMScratchPad(sender As Object, e As EventArgs)
         App.ShowScratchPad(ClipCMCurrentClipId)
@@ -548,6 +565,19 @@ Friend Class TrayAppContext
                     mi.Checked = isFavorite
                     Exit Sub
                 End If
+            End If
+        Next
+    End Sub
+    Friend Sub BuildSendToProfileMenu()
+        ClipCMSendToProfile.Items.Clear()
+        For Each profile In App.Settings.Profiles
+            If Not profile.ID = App.Settings.CurrentProfileID Then
+                Dim item As New ToolStripMenuItem(profile.Name) With {
+                    .Tag = profile.ID,
+                    .Image = My.Resources.ImageProfiles16
+                }
+                AddHandler item.Click, AddressOf OnCLipCMSendToProfile
+                ClipCMSendToProfile.Items.Add(item)
             End If
         Next
     End Sub

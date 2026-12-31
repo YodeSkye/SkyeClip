@@ -177,6 +177,7 @@ Public Class Settings
     Private Sub LVProfiles_AfterEdit(item As ListViewItem, subItemIndex As Integer, newValue As String) Handles LVProfiles.AfterEdit
         SaveProfiles()
         App.Tray.RefreshMenu()
+        App.Tray.BuildSendToProfileMenu()
     End Sub
     Private Sub LVProfiles_MouseDown(sender As Object, e As MouseEventArgs) Handles LVProfiles.MouseDown
         If e.Clicks = 1 Then ProfileItemMove = LVProfiles.GetItemAt(e.X, e.Y)
@@ -223,6 +224,7 @@ Public Class Settings
             ProfileItemMove = Nothing
             SaveProfiles()
             App.Tray.RefreshMenu()
+            App.Tray.BuildSendToProfileMenu()
         End If
         ProfileItemMove = Nothing
         Cursor = Cursors.Default
@@ -375,6 +377,7 @@ Public Class Settings
         LVProfiles.Items.Add(lvi)
         SaveProfiles()
         App.Tray.RefreshMenu()
+        App.Tray.BuildSendToProfileMenu()
     End Sub
     Private Sub BtnRemoveProfile_Click(sender As Object, e As EventArgs) Handles BtnRemoveProfile.Click
         If LVProfiles.SelectedItems.Count = 0 Then Exit Sub
@@ -403,6 +406,8 @@ Public Class Settings
             SetUseProfiles()
             App.Tray.RefreshMenu()
         End If
+
+        App.Tray.BuildSendToProfileMenu()
 
     End Sub
     Private Sub BtnRuleDelete_Click(sender As Object, e As EventArgs) Handles BtnRuleDelete.Click
