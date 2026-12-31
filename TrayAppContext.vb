@@ -355,7 +355,6 @@ Friend Class TrayAppContext
                     App.Settings.CurrentProfileID = newprofileID
                     If App.FrmScratchPad Is Nothing Then App.LoadScratchPadText()
                     RaiseEvent ProfileChanged(Me, EventArgs.Empty)
-                    BuildSendToProfileMenu()
                 End If
             Case MouseButtons.Right
         End Select
@@ -499,6 +498,7 @@ Friend Class TrayAppContext
 
         ' Menu
         BuildMenu()
+        BuildSendToProfileMenu()
 
         ' Notifications
         If notify Then
